@@ -44,8 +44,14 @@ awk -F '\t' -v environnement="$environnement" '
                 }
             } else {
                 printf "%s : ABSENT\n", service
+                if (service == "Connexion") {
+                    connexion_absente = 1
+                }
             }
         }
+        if (connexion_absente) {
+           print "Action requise : connexion"
+       }
         printf "%s : %d/%d sauvegardes OK (%s)\n",
             succes == nombre ? "GO" : "STOP", succes, nombre, environnement
         exit (succes == nombre ? 0 : 1)
